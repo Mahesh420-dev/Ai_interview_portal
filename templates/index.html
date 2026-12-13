@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}InterviewAI | Prepare with confidence{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-lg-5 mb-5">
+ <div class="row align-items-center g-4"><div class="col-lg-7">
+  <span class="eyebrow">YOUR PERSONAL AI INTERVIEW MENTOR</span>
+  <h1 class="display-4 fw-bold mt-3">Turn interview anxiety into <span>confidence.</span></h1>
+  <p class="lead text-secondary mt-3">Practise technical and HR questions, improve your resume, and track your preparation in one place.</p>
+  <div class="d-flex gap-2 flex-wrap mt-4"><a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Start preparing</a><a class="btn btn-outline-dark btn-lg" href="#features">Explore features</a></div>
+ </div><div class="col-lg-5"><div class="hero-card"><div class="orb">AI</div><h4>Ready for your next interview?</h4><p class="text-secondary mb-0">Personalised practice · Resume insights · Progress tracking</p></div></div></div>
+</section>
+<section id="features" class="pb-5"><div class="text-center mb-4"><span class="eyebrow">EVERYTHING IN ONE PLACE</span><h2 class="fw-bold mt-2">Prepare smarter, not harder</h2></div>
+ <div class="row g-3">
+ {% for icon,title,desc in [('✦','AI Interview Mentor','Ask questions and get clear, practical interview guidance.'),('▤','Resume Analyzer','Upload a PDF and identify skills and improvement areas.'),('◎','Mock Interviews','Practise technical, HR and aptitude questions.'),('↗','Performance Analytics','Save scores and understand your progress.'),('◷','Chat History','Revisit previous conversations whenever you need.'),('♧','Personal Dashboard','Keep your preparation tools together.') ] %}
+ <div class="col-md-6 col-lg-4"><div class="feature-card h-100"><div class="feature-icon">{{ icon }}</div><h5>{{ title }}</h5><p class="text-secondary mb-0">{{ desc }}</p></div></div>
+ {% endfor %}
+ </div>
+</section>
+{% endblock %}

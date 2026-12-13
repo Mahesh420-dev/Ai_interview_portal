@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard | InterviewAI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4"><div><span class="eyebrow">YOUR WORKSPACE</span><h2 class="fw-bold mt-1">Welcome, {{ current_user.name }} 👋</h2><p class="text-secondary mb-0">Small steps today make confident interviews tomorrow.</p></div><a class="btn btn-primary" href="{{ url_for('chatbot') }}">Talk to AI mentor</a></div>
+<div class="row g-3 mb-4">
+<div class="col-sm-6 col-lg-3"><div class="stat-card"><span>Chat messages</span><strong>{{ chat_count }}</strong><small>Saved conversations</small></div></div>
+<div class="col-sm-6 col-lg-3"><div class="stat-card"><span>Average score</span><strong>{{ average }}%</strong><small>Recent 8 attempts</small></div></div>
+<div class="col-sm-6 col-lg-3"><div class="stat-card"><span>Resume status</span><strong class="fs-4">{{ 'Analysed' if resume else 'Pending' }}</strong><small>{{ 'Latest score: ' ~ resume.score ~ '/100' if resume else 'Upload a PDF resume' }}</small></div></div>
+<div class="col-sm-6 col-lg-3"><div class="stat-card"><span>Mock interviews</span><strong>{{ scores|length }}</strong><small>Recent saved attempts</small></div></div>
+</div>
+<div class="row g-3"><div class="col-lg-7"><div class="panel h-100"><h5 class="fw-bold">Quick actions</h5><div class="quick-links"><a href="{{ url_for('resume_page') }}">📄 <span><b>Analyse resume</b><small>Get skills and improvement suggestions</small></span> →</a><a href="{{ url_for('mock_interview') }}">🎯 <span><b>Practise an interview</b><small>Answer questions and save your score</small></span> →</a><a href="{{ url_for('results') }}">📊 <span><b>View performance</b><small>Review your category-wise results</small></span> →</a></div></div></div>
+<div class="col-lg-5"><div class="panel h-100"><h5 class="fw-bold">Recent scores</h5>{% for s in scores[:5] %}<div class="score-line"><span>{{ s.category }}</span><b>{{ s.score }}%</b></div>{% else %}<p class="text-secondary mt-3">No scores yet. Complete a mock interview to begin tracking.</p>{% endfor %}</div></div></div>
+{% endblock %}

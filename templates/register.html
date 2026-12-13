@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Register | InterviewAI{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="auth-card"><span class="eyebrow">CREATE YOUR ACCOUNT</span><h2 class="fw-bold mt-2">Start preparing today</h2><p class="text-secondary">Create a personal space for your interview journey.</p>
+<form method="post"><div class="mb-3"><label class="form-label">Full name</label><input class="form-control form-control-lg" name="name" required maxlength="100" autocomplete="name"></div>
+<div class="mb-3"><label class="form-label">Email</label><input class="form-control form-control-lg" type="email" name="email" required autocomplete="email"></div>
+<div class="mb-3"><label class="form-label">Password</label><input class="form-control form-control-lg" type="password" name="password" minlength="8" required autocomplete="new-password"><div class="form-text">At least 8 characters.</div></div>
+<button class="btn btn-primary btn-lg w-100">Create account</button></form><p class="text-center mt-4 mb-0">Already registered? <a href="{{ url_for('login') }}">Login</a></p></div></div>{% endblock %}
